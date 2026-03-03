@@ -1,0 +1,41 @@
+# Dependency directories
+node_modules/
+jspm_packages/
+
+# Environment variables (Crucial for security)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Database / Docker
+db_data/
+.docker/
+*.db
+*.sqlite
+
+# Editor / OS Specific
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Neovim / Vim swap and undo files
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+[._]s[a-rt-v][a-z]
+[._]ss[a-gi-z]
+undo/
+.netrwhist
+
+# Production build files
+dist/
+build/
