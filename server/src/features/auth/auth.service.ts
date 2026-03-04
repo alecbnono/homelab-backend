@@ -88,11 +88,14 @@ export async function storeRefreshToken(
   userId: number,
   token: string,
 ): Promise<void> {
+  const expiryHours = parseInt(
+    process.env.REFRESH_TOKEN_EXPIRY?.replace("h", "") || "168",
+  );
   const query = `
     INSERT INTO refresh_tokens (user_id, token, expires_at)
-    VALUES ($1, $2, NOW() + INTERVAL '7 days')
+    VALUES ($1, $2, NOW() + INTERVAL '1 hour' * $3)
   `;
-  await pool.query(query, [userId, token]);
+  await pool.query(query, [userId, token, expiryHours]);
 }
 
 export async function validateRefreshToken(
