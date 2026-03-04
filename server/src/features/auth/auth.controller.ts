@@ -24,3 +24,37 @@ export async function loginUser(req: Request, res: Response): Promise<void> {
     res.status(error.status).json({ error: error.message });
   }
 }
+
+export async function refreshToken(req: Request, res: Response): Promise<void> {
+  const { refreshToken } = req.body;
+
+  if (!refreshToken) {
+    res.status(400).json({ error: "Refresh token required" });
+    return;
+  }
+
+  try {
+    const tokens = await authService.refreshAccessToken(refreshToken);
+
+    res.status(200).json(tokens);
+  } catch (error: any) {
+    res.status(error.status).json({ error: error.message });
+  }
+}
+
+export async function logoutUser(req: Request, res: Response): Promise<void> {
+  const { refreshToken } = req.body;
+
+  if (!refreshToken) {
+    res.status(400).json({ error: "Refresh token required" });
+    return;
+  }
+
+  try {
+    await authService.revokeRefreshToken(refreshToken);
+
+    res.status(200).json({ message: "Logged out successfully" });
+  } catch (error: any) {
+    res.status(error.status).json({ error: error.message });
+  }
+}
