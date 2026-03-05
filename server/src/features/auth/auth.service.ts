@@ -102,7 +102,7 @@ export async function validateRefreshToken(
   token: string,
 ): Promise<TokenPayload | null> {
   const query = `
-    SELECT rt.id, rt.user_id, u.id, u.username, u.email
+    SELECT u.id AS user_id, u.username, u.email
     FROM refresh_tokens rt
     JOIN users u ON rt.user_id = u.id
     WHERE rt.token = $1 AND rt.expires_at > NOW()
@@ -115,7 +115,7 @@ export async function validateRefreshToken(
   }
 
   const row = result.rows[0];
-  return { id: row.id, username: row.username, email: row.email };
+  return { id: row.user_id, username: row.username, email: row.email };
 }
 
 export async function revokeRefreshToken(token: string): Promise<void> {

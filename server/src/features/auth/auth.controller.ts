@@ -9,7 +9,7 @@ export async function registerUser(req: Request, res: Response): Promise<void> {
 
     res.status(201).json(newUser);
   } catch (error: any) {
-    res.status(error.status).json({ error: error.message });
+    res.status(error.status || 500).json({ error: error.message || "Internal server error" });
   }
 }
 
@@ -19,9 +19,9 @@ export async function loginUser(req: Request, res: Response): Promise<void> {
   try {
     const user = await authService.loginUser(username, password);
 
-    res.status(201).json(user);
+    res.status(200).json(user);
   } catch (error: any) {
-    res.status(error.status).json({ error: error.message });
+    res.status(error.status || 500).json({ error: error.message || "Internal server error" });
   }
 }
 
@@ -38,7 +38,7 @@ export async function refreshToken(req: Request, res: Response): Promise<void> {
 
     res.status(200).json(tokens);
   } catch (error: any) {
-    res.status(error.status).json({ error: error.message });
+    res.status(error.status || 500).json({ error: error.message || "Internal server error" });
   }
 }
 
@@ -55,6 +55,6 @@ export async function logoutUser(req: Request, res: Response): Promise<void> {
 
     res.status(200).json({ message: "Logged out successfully" });
   } catch (error: any) {
-    res.status(error.status).json({ error: error.message });
+    res.status(error.status || 500).json({ error: error.message || "Internal server error" });
   }
 }
