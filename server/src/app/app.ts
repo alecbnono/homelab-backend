@@ -4,6 +4,7 @@ import cors from "cors";
 import helmet from "helmet";
 
 import authRouter from "../features/auth/auth.routes.js";
+import systemRouter from "../features/system/system.routes.js";
 
 const app: Application = express();
 
@@ -14,5 +15,6 @@ app.use(express.json());
 
 // 2. Feature Routes
 app.use("/auth", authRouter);
+app.use("/system", systemRouter);
 
 export default app;
